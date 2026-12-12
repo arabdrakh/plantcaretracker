@@ -1,0 +1,67 @@
+
+[
+  {
+    "id": "1",
+    "name": "Monstera",
+    "species": "Monstera Deliciosa",
+    "location": "Living Room",
+    "wateringInterval": 5,
+    "isHealthy": true
+  },
+  {
+    "id": "2",
+    "name": "Aloe Vera",
+    "species": "Aloe Barbadensis",
+    "location": "Kitchen",
+    "wateringInterval": 14,
+    "isHealthy": false
+  },
+  {
+    "id": "3",
+    "name": "Snake Plant",
+    "species": "Dracaena Trifasciata",
+    "location": "Bedroom",
+    "wateringInterval": 10,
+    "isHealthy": true
+  },
+  {
+    "id": "4",
+    "name": "Lily",
+    "species": "Spathiphyllum",
+    "location": "Living Room",
+    "wateringInterval": 5,
+    "isHealthy": true
+  },
+  {
+    "id": "5",
+    "name": "Spider Plant",
+    "species": "Chlorophytum",
+    "location": "Kitchen",
+    "wateringInterval": 7,
+    "isHealthy": false
+  },
+  {
+    "id": "6",
+    "name": "Cactus",
+    "species": "Cactaceae",
+    "location": "Office",
+    "wateringInterval": 21,
+    "isHealthy": true
+  },
+  {
+    "id": "7",
+    "name": "Pothos",
+    "species": "Epipremnum Aureum",
+    "location": "Bedroom",
+    "wateringInterval": 7,
+    "isHealthy": true
+  },
+  {
+    "id": "8",
+    "name": "Rubber Plant",
+    "species": "Ficus Elastica",
+    "location": "Office",
+    "wateringInterval": 14,
+    "isHealthy": true
+  }
+]
