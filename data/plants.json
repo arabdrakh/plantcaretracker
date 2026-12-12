@@ -5,7 +5,7 @@
     "name": "Monstera",
     "species": "Monstera Deliciosa",
     "location": "Living Room",
-    "wateringInterval": 5,
+    "wateringInterval": 7,
     "isHealthy": true
   },
   {
@@ -14,7 +14,7 @@
     "species": "Aloe Barbadensis",
     "location": "Kitchen",
     "wateringInterval": 14,
-    "isHealthy": false
+    "isHealthy": true
   },
   {
     "id": "3",
@@ -26,7 +26,7 @@
   },
   {
     "id": "4",
-    "name": "Lily",
+    "name": "Peace Lily",
     "species": "Spathiphyllum",
     "location": "Living Room",
     "wateringInterval": 5,
