@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Care Tracker</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1>Plant Care Tracker</h1>
+
+    <h2>Add a Plant</h2>
+
+    <form id="plantForm">
+        <input type="text" id="name" placeholder="Plant name" required>
+        <input type="text" id="species" placeholder="Species" required>
+        <input type="text" id="location" placeholder="Location" required>
+        <input type="number" id="wateringInterval" placeholder="Watering interval (days)" min="1" required>
+
+        <label>
+            <input type="checkbox" id="isHealthy" checked>
+            Healthy
+        </label>
+
+        <button type="submit">Add Plant</button>
+    </form>
+
+    <p id="message"></p>
+
+    <h2>Filter Plants</h2>
+
+    <input type="text" id="filterLocation" placeholder="Enter location">
+    <button id="filterButton">Filter</button>
+    <button id="showAllButton">Show All</button>
+
+    <h2>My Plants</h2>
+
+    <div id="plantsList"></div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
