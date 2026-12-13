@@ -18,7 +18,10 @@ export async function handleRequest(req, res) {
     return sendJSON(res, 200, plants);
   }
 
-  if (req.method === 'GET' && pathname.startsWith('/api/plants/')) {
+  if (
+    req.method === 'GET' &&
+    pathname.startsWith('/api/plants/')
+  ) {
     const id = pathname.split('/')[3];
     const plant = await getById(id);
 
@@ -48,7 +51,19 @@ export async function handleRequest(req, res) {
       });
     }
 
-    const { name, species, location, wateringInterval, isHealthy } = data;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      return sendJSON(res, 400, {
+        error: 'Request body must be a JSON object'
+      });
+    }
+
+    const {
+      name,
+      species,
+      location,
+      wateringInterval,
+      isHealthy
+    } = data;
 
     if (
       typeof name !== 'string' || !name.trim() ||
@@ -73,6 +88,24 @@ export async function handleRequest(req, res) {
     });
 
     return sendJSON(res, 201, newPlant);
+  }
+
+  if (
+    pathname === '/api/plants' ||
+    pathname.startsWith('/api/plants/')
+  ) {
+    const allowedMethods = pathname === '/api/plants'
+      ? 'GET, POST'
+      : 'GET';
+
+    res.writeHead(405, {
+      'Content-Type': 'application/json',
+      'Allow': allowedMethods
+    });
+
+    return res.end(JSON.stringify({
+      error: 'Method Not Allowed'
+    }));
   }
 
   if (pathname.startsWith('/api')) {
