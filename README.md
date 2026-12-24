@@ -3,162 +3,85 @@
 ## Name: Aruzhan Abdrakharmanova
 ## Group: IT-2501
 
+A simple web application for managing plants, tracking their health, and monitoring watering schedules. The project is built with Node.js and Express.js.
 
-A simple web application for managing houseplants, built with **Node.js** using only built-in Node.js modules.
+### Technologies
 
-## Features
+Node.js
 
-- View all plants stored in a JSON file.
-- Search plants by location.
-- View a specific plant by its ID.
-- Add new plants through the web interface.
-- Validate incoming data.
-- Automatically generate unique IDs.
-- Log every HTTP request to the terminal and a log file.
-- Handle errors with appropriate HTTP status codes.
+Express.js
 
-## Technologies
+JavaScript (ES Modules)
 
-- Node.js
-- HTML5
-- CSS3
-- JavaScript
-- JSON
-- Built-in Node.js modules: `http`, `fs/promises`, `crypto`
+HTML
 
-No external frameworks or server libraries 
+CSS
+
+Fetch API
+
+JSON file storage
 
 ## Project Structure
 
 ```text
 plantcaretracker/
+├── server.js
+├── app.js
+├── routes/
+│   └── plants.routes.js
+├── controllers/
+│   └── plants.controller.js
+├── services/
+│   └── plants.service.js
+├── repositories/
+│   └── plants.repository.js
+├── middleware/
 ├── data/
 │   └── plants.json
-├── logs/
-│   └── requests.log
-├── modules/
-│   ├── storage.js
-│   ├── router.js
-│   └── logger.js
-├── public/
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
-├── server.js
-├── package.json
-└── README.md
+└── public/
+    ├── index.html
+    ├── style.css
+    └── app.js
 ```
 
-## Installation and Setup
-
-### Requirements
-
-- Node.js LTS
-- npm
-
-### Run the project
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/arabdrakh/plantcaretracker.git
-```
-
-2. Open
-
-```bash
-cd plantcaretracker
-```
-
-3. Start the server:
+## Running the Application
 
 ```bash
 npm start
 ```
+open http://localhost:3000
 
-4. Open the application in your browser:
 
+## Filtering, Searching, Sorting and Pagination
 ```text
-http://localhost:3000
+/api/plants?location=Bedroom
+
+/api/plants?search=rose
+
+/api/plants?sortBy=name&order=asc
+
+/api/plants?page=1&limit=5
 ```
 
-For development with automatic server restarts:
-
-```bash
-npm run dev
-```
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/plants` | Get all plants |
-| GET | `/api/plants?location=Kitchen` | Filter plants by location |
-| GET | `/api/plants/:id` | Get a plant by ID |
-| POST | `/api/plants` | Add a new plant |
-
-### Example POST Request
-
-Endpoint:
-
+Combined:
 ```text
-POST /api/plants
+/api/plants?location=Bedroom&search=rose&sortBy=name&order=asc&page=1&limit=5
 ```
-
-Request body:
-
-```json
-{
-  "name": "Monstera",
-  "species": "Monstera Deliciosa",
-  "location": "Living Room",
-  "wateringInterval": 7,
-  "isHealthy": true
-}
-```
-
-A successful request returns status code `201 Created` and the newly created plant with a generated ID.
-
-## Data Storage
-
-Plant records are stored in `data/plants.json`.
-
-Each plant contains:
-
-- `id` - unique identifier
-- `name` - plant name
-- `species` - plant species
-- `location` - room or location
-- `wateringInterval` - watering interval in days
-- `isHealthy` - plant health status
-
-The application uses asynchronous file operations from `node:fs/promises`.
-
-If the data file does not exist, the application creates it with an empty JSON array. Invalid JSON data results in a server error.
-
-## Request Logging
-
-All completed HTTP requests are logged in `logs/requests.log`.
-
-Each log entry contains:
-
-- Timestamp
-- HTTP method
-- Request URL
-- Response status code
-- Request duration
-
-Logs are written automatically while the server is running.
 
 ## Error Handling
 
-The application handles common errors:
+200 - OK
 
-- `400 Bad Request` - invalid JSON or missing/invalid fields.
-- `404 Not Found` - requested plant or route does not exist.
-- `405 Method Not Allowed` - unsupported HTTP method for a known API route.
-- `500 Internal Server Error` - unexpected server-side error.
+201 - Created
 
-Error responses are returned in JSON format for API requests.
+204 - No Content
 
+400 - Bad Request
 
+404 - Not Found
+
+405 - Method Not Allowed
+
+409 - Conflict
+
+500 - Internal Server Error
