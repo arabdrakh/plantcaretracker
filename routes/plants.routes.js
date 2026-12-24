@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import * as controller from '../controllers/plants.controller.js';
-import validatePlant from '../middleware/validatePlant.js';
+import validatePlant from '../middleware/validatePLant.js';
 
 const router = Router();
 
