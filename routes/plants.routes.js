@@ -8,6 +8,8 @@ router.route('/')
     .get(controller.getAll)
     .post(validatePlant, controller.create);
 
+router.get('/stats', controller.getStats);
+
 router.route('/:id')
     .get(controller.getById)
     .put(validatePlant, controller.replace)
