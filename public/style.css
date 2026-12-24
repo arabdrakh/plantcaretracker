@@ -3,7 +3,7 @@ body {
     max-width: 700px;
     margin: 40px auto;
     padding: 20px;
-    background-color: #f4f7f2;
+    background: #f4f7f2;
     color: #333;
 }
 
@@ -23,7 +23,7 @@ form {
     gap: 10px;
 }
 
-input {
+input, select {
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
@@ -31,7 +31,7 @@ input {
 
 button {
     padding: 10px;
-    background-color: #287a45;
+    background: #287a45;
     color: white;
     border: none;
     border-radius: 5px;
@@ -39,7 +39,18 @@ button {
 }
 
 button:hover {
-    background-color: #1e5d34;
+    background: #1e5d34;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
 }
 
 .plant {
@@ -50,6 +61,32 @@ button:hover {
     border: 1px solid #ddd;
 }
 
+.plant button {
+    margin-right: 10px;
+}
+
+.delete {
+    background: #b33a3a;
+}
+
+.delete:hover {
+    background: #922b2b;
+}
+
+#stats {
+    padding: 15px;
+    background: #dceedd;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
 #message {
-    color: #d33;
+    color: #287a45;
 }

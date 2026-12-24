@@ -10,33 +10,67 @@
 
     <h1>Plant Care Tracker</h1>
 
-    <h2>Add a Plant</h2>
+    <div id="stats"></div>
+
+    <h2 id="formTitle">Add a Plant</h2>
 
     <form id="plantForm">
-        <input type="text" id="name" placeholder="Plant name" required>
-        <input type="text" id="species" placeholder="Species" required>
-        <input type="text" id="location" placeholder="Location" required>
-        <input type="number" id="wateringInterval" placeholder="Watering interval (days)" min="1" required>
+        <input id="name" placeholder="Plant name" required>
+        <input id="species" placeholder="Species" required>
+        <input id="location" placeholder="Location" required>
+
+        <input type="number" id="wateringInterval"
+               placeholder="Watering interval (days)"
+               min="1" max="365" required>
 
         <label>
             <input type="checkbox" id="isHealthy" checked>
             Healthy
         </label>
 
-        <button type="submit">Add Plant</button>
+        <button type="submit" id="submitButton">Add Plant</button>
+        <button type="button" id="cancelButton" hidden>Cancel</button>
     </form>
 
-    <p id="message"></p>
+    <p id="message" role="status"></p>
 
-    <h2>Filter Plants</h2>
+    <h2>Search and Filter Plants</h2>
 
-    <input type="text" id="filterLocation" placeholder="Enter location">
-    <button id="filterButton">Filter</button>
-    <button id="showAllButton">Show All</button>
+    <div class="controls">
+        <input id="search" placeholder="Search plants">
+        <input id="filterLocation" placeholder="Enter location">
+
+        <select id="sort">
+            <option value="name">Sort by name</option>
+            <option value="species">Sort by species</option>
+            <option value="location">Sort by location</option>
+            <option value="wateringInterval">Sort by watering interval</option>
+        </select>
+
+        <select id="order">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+        </select>
+
+        <select id="limit">
+            <option value="5">5 per page</option>
+            <option value="10" selected>10 per page</option>
+            <option value="20">20 per page</option>
+        </select>
+
+        <button id="filterButton">Apply</button>
+        <button id="showAllButton">Reset</button>
+    </div>
 
     <h2>My Plants</h2>
 
     <div id="plantsList"></div>
+
+    <div class="pagination">
+        <button id="prevButton">Previous</button>
+        <span id="pageInfo"></span>
+        <button id="nextButton">Next</button>
+    </div>
 
     <script src="/app.js"></script>
 </body>
