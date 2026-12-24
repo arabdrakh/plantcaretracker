@@ -1,4 +1,3 @@
-
 [
   {
     "id": "1",
@@ -62,6 +61,22 @@
     "species": "Ficus Elastica",
     "location": "Office",
     "wateringInterval": 14,
+    "isHealthy": true
+  },
+  {
+    "id": "73c6acac-73f7-4421-8bf1-79711d8c36b4",
+    "name": "d",
+    "species": "vf",
+    "location": "lo",
+    "wateringInterval": 10,
+    "isHealthy": true
+  },
+  {
+    "id": "811c5235-0f8b-48ec-8fe7-e91d9574dbed",
+    "name": "ds",
+    "species": "ds",
+    "location": "ds",
+    "wateringInterval": 12,
     "isHealthy": true
   }
 ]
