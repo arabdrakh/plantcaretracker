@@ -25,3 +25,6 @@ export async function remove(req, res) {
     await service.remove(req.params.id);
     res.status(204).end();
 }
+export async function getStats(req, res) {
+    res.json(await service.getStats());
+}
