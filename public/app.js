@@ -23,14 +23,14 @@ async function searchExternal(query) {
     const res = await fetch(`/api/external?query=${encodeURIComponent(query)}`);
     const data = await res.json();
     if (!res.ok) {
-      box.textContent = data.error || 'Ошибка внешнего API';
+      box.textContent = data.error || 'Error API';
       return;
     }
     box.innerHTML = data
       .map((item) => `<li>${item.title} (${item.first_publish_year ?? '—'})</li>`)
       .join('');
   } catch {
-    box.textContent = 'Внешний сервис недоступен';
+    box.textContent = 'Not available';
   }
 }
 
