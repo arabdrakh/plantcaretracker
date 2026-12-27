@@ -1,19 +1,20 @@
 import express from 'express';
-import plantsRoutes from './routes/plants.routes.js';
-import logger from './middleware/logger.js';
-import { notFound, methodNotAllowed } from './middleware/notFound.js';
-import errorHandler from './middleware/errorHandler.js';
+import { logger } from './middleware/logger.js';
+import { notFound } from './middleware/notFound.js';
+import { errorHandler } from './middleware/errorHandler.js';
+import plantsRouter from './routes/plants.routes.js';
+import categoriesRouter from './routes/categories.routes.js';
+import { external } from './controllers/plants.controller.js';
 
-const app = express();
+export const app = express();
 
-app.use(logger);
 app.use(express.json());
+app.use(logger);
 app.use(express.static('public'));
 
-app.use('/api/plants', plantsRoutes);
-app.use('/api/plants', methodNotAllowed);
+app.use('/api/plants', plantsRouter);
+app.use('/api/categories', categoriesRouter);
+app.get('/api/external', external);
 
 app.use(notFound);
 app.use(errorHandler);
-
-export default app;
