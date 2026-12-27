@@ -1,11 +1,22 @@
 import { Router } from 'express';
-import * as plantsController from '../controllers/plants.controller.js';
+import {
+  stats,
+  list,
+  getById,
+  create,
+  replace,
+  patch,
+  remove
+} from '../controllers/plants.controller.js';
 
 const router = Router();
-router.get('/', plantsController.list);
-router.get('/:id', plantsController.getById);
-router.post('/', plantsController.create);
-router.put('/:id', plantsController.replace);
-router.patch('/:id', plantsController.patch);
-router.delete('/:id', plantsController.remove);
+
+router.get('/stats', stats);
+router.get('/', list);
+router.get('/:id', getById);
+router.post('/', create);
+router.put('/:id', replace);
+router.patch('/:id', patch);
+router.delete('/:id', remove);
+
 export default router;

@@ -76,6 +76,20 @@ export async function remove(req, res, next) {
     next(err);
   }
 }
+export async function stats(req, res, next) {
+  try {
+    const plants = await plantsService.listPlants({ limit: 10000 });
+    const allPlants = plants.data;
+
+    res.json({
+      total: allPlants.length,
+      healthy: allPlants.filter(plant => plant.isHealthy).length,
+      needsCare: allPlants.filter(plant => !plant.isHealthy).length
+    });
+  } catch (err) {
+    next(err);
+  }
+}
 
 export async function external(req, res, next) {
   try {

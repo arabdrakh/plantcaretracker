@@ -31,7 +31,8 @@ export async function searchExternalPlants(query) {
     throw err;
   }
 
-  const data = await response.json();
+  let data;
+  try { data = await response.json(); } catch { throw Object.assign(new Error('External API error'), {status:502}); }
   const docs = Array.isArray(data.docs) ? data.docs : [];
 
   if (docs.length === 0) {

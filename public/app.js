@@ -8,31 +8,54 @@ let page = 1;
 let totalPages = 1;
 let editingId = null;
 async function loadCategories() {
-  const res = await fetch('/api/categories');
-  const categories = await res.json();
-  const select = document.querySelector('#category_id');
-  select.innerHTML = categories
-    .map((c) => `<option value="${c.id}">${c.name}</option>`)
-    .join('');
+ const categories=await api('/api/categories');
+ for(const c of categories) for(const id of ['category_id','filterCategory']){
+ const o=document.createElement('option');o.value=c.id;o.textContent=c.name;$(id).append(o);
+ }
 }
-
 
 async function searchExternal(query) {
-  const box = document.querySelector('#external-result');
-  try {
-    const res = await fetch(`/api/external?query=${encodeURIComponent(query)}`);
-    const data = await res.json();
-    if (!res.ok) {
-      box.textContent = data.error || 'Error API';
-      return;
+    const box = $('external-result');
+    const search = query.trim();
+
+    if (!search) {
+        box.textContent = 'Enter a search term.';
+        return;
     }
-    box.innerHTML = data
-      .map((item) => `<li>${item.title} (${item.first_publish_year ?? '—'})</li>`)
-      .join('');
-  } catch {
-    box.textContent = 'Not available';
-  }
+
+    box.textContent = 'Searching books...';
+
+    try {
+        const data = await api(
+            `/api/external?query=${encodeURIComponent(search)}`
+        );
+
+        box.textContent = '';
+
+        if (!data.length) {
+            box.textContent = 'No books found.';
+            return;
+        }
+
+        data.forEach(book => {
+            const li = document.createElement('li');
+
+            const title = document.createElement('strong');
+            title.textContent = book.title;
+
+            const details = document.createElement('p');
+            details.textContent =
+                `Author: ${book.author || 'Unknown'} | Year: ${book.first_publish_year || 'Unknown'}`;
+
+            li.append(title, details);
+            box.appendChild(li);
+        });
+
+    } catch (error) {
+        box.textContent = error.message || 'Books are currently unavailable.';
+    }
 }
+
 
 async function api(url, options = {}) {
     const response = await fetch(url, options);
@@ -54,6 +77,7 @@ async function loadPlants() {
     const query = new URLSearchParams({
         search: $('search').value.trim(),
         location: $('filterLocation').value.trim(),
+        categoryId: $('filterCategory').value,
         sort: $('sort').value,
         order: $('order').value,
         limit: $('limit').value,
@@ -99,7 +123,7 @@ function renderPlant(plant) {
 
     const details = document.createElement('p');
     details.textContent =
-        `Species: ${plant.species} | Location: ${plant.location}`;
+        `Species: ${plant.species} | Location: ${plant.location} | Category: ${plant.categoryName}`;
 
     const watering = document.createElement('p');
     watering.textContent = `Water every ${plant.wateringInterval} days`;
@@ -131,6 +155,7 @@ async function editPlant(id) {
         $('location').value = plant.location;
         $('wateringInterval').value = plant.wateringInterval;
         $('isHealthy').checked = plant.isHealthy;
+        $('category_id').value = plant.category_id;
 
         $('formTitle').textContent = 'Edit Plant';
         $('submitButton').textContent = 'Save Changes';
@@ -176,7 +201,8 @@ form.addEventListener('submit', async event => {
         species: $('species').value,
         location: $('location').value,
         wateringInterval: Number($('wateringInterval').value),
-        isHealthy: $('isHealthy').checked
+        isHealthy: $('isHealthy').checked,
+        category_id: Number($('category_id').value)
     };
 
     try {
@@ -208,6 +234,7 @@ $('filterButton').addEventListener('click', () => {
 $('showAllButton').addEventListener('click', () => {
     $('search').value = '';
     $('filterLocation').value = '';
+    $('filterCategory').value = '';
     $('sort').value = 'name';
     $('order').value = 'asc';
     $('limit').value = '10';
@@ -229,4 +256,15 @@ $('nextButton').addEventListener('click', () => {
     }
 });
 
-loadPlants();
+$('externalButton').addEventListener('click', () => {
+    searchExternal($('externalQuery').value);
+});
+
+$('externalQuery').addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        searchExternal($('externalQuery').value);
+    }
+});
+
+searchExternal('plants');

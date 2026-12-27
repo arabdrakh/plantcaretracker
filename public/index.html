@@ -17,7 +17,7 @@
     <form id="plantForm">
         <input id="name" placeholder="Plant name" required>
         <input id="species" placeholder="Species" required>
-        <input id="location" placeholder="Location" required>
+        <input id="location" placeholder="Location" required>         <select id="category_id" required></select>
 
         <input type="number" id="wateringInterval"
                placeholder="Watering interval (days)"
@@ -38,7 +38,7 @@
 
     <div class="controls">
         <input id="search" placeholder="Search plants">
-        <input id="filterLocation" placeholder="Enter location">
+        <input id="filterLocation" placeholder="Enter location">         <select id="filterCategory"><option value="">All categories</option></select>
 
         <select id="sort">
             <option value="name">Sort by name</option>
@@ -72,6 +72,6 @@
         <button id="nextButton">Next</button>
     </div>
 
-    <script src="/app.js"></script>
+    <h2>Plant care books</h2><input id="externalQuery" placeholder="Search plant books"><button id="externalButton">Search books</button><ul id="external-result"></ul>     <script src="/app.js"></script>
 </body>
 </html>
