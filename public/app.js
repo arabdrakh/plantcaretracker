@@ -7,6 +7,32 @@ const $ = id => document.getElementById(id);
 let page = 1;
 let totalPages = 1;
 let editingId = null;
+async function loadCategories() {
+  const res = await fetch('/api/categories');
+  const categories = await res.json();
+  const select = document.querySelector('#category_id');
+  select.innerHTML = categories
+    .map((c) => `<option value="${c.id}">${c.name}</option>`)
+    .join('');
+}
+
+
+async function searchExternal(query) {
+  const box = document.querySelector('#external-result');
+  try {
+    const res = await fetch(`/api/external?query=${encodeURIComponent(query)}`);
+    const data = await res.json();
+    if (!res.ok) {
+      box.textContent = data.error || 'Ошибка внешнего API';
+      return;
+    }
+    box.innerHTML = data
+      .map((item) => `<li>${item.title} (${item.first_publish_year ?? '—'})</li>`)
+      .join('');
+  } catch {
+    box.textContent = 'Внешний сервис недоступен';
+  }
+}
 
 async function api(url, options = {}) {
     const response = await fetch(url, options);
