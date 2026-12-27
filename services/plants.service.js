@@ -1,113 +1,54 @@
-import { randomUUID } from 'node:crypto';
-import * as repository from '../repositories/plants.repository.js';
+import * as plantsRepo from '../repositories/plants.repository.js';
+import * as categoriesRepo from '../repositories/categories.repository.js';
 
-function error(status, message) {
-    return Object.assign(new Error(message), { status });
+export async function listCategories() {
+  return categoriesRepo.findAllCategories();
 }
 
-export async function getAll(query) {
-    const allowed = ['location', 'search', 'sort', 'order', 'page', 'limit'];
+export async function listPlants(query = {}) {
+  const search = query.search?.trim() || undefined;
+  const categoryId =
+    query.categoryId !== undefined && query.categoryId !== ''
+      ? Number(query.categoryId)
+      : undefined;
 
-    for (const key of Object.keys(query)) {
-        if (!allowed.includes(key) || typeof query[key] !== 'string') {
-            throw error(400, `Invalid query parameter: ${key}`);
-        }
-    }
+  let items = await plantsRepo.findAllPlants({ search, categoryId });
 
-    const {
-        location = '',
-        search = '',
-        sort = 'name',
-        order = 'asc',
-        page = '1',
-        limit = '10'
-    } = query;
+  // Сортировка и пагинация могут оставаться в сервисе (по условию Assignment 3)
+  if (query.sort === 'name') {
+    items = [...items].sort((a, b) => a.name.localeCompare(b.name));
+  } else if (query.sort === 'watering') {
+    items = [...items].sort((a, b) => a.watering_days - b.watering_days);
+  }
 
-    if (!['name', 'species', 'location', 'wateringInterval'].includes(sort)) {
-        throw error(400, 'Invalid sorting field');
-    }
+  const page = Math.max(1, Number(query.page) || 1);
+  const limit = query.limit ? Math.max(1, Number(query.limit)) : items.length;
+  const start = (page - 1) * limit;
 
-    if (!['asc', 'desc'].includes(order)) {
-        throw error(400, 'Invalid sorting order');
-    }
-
-    if (!/^[1-9]\d*$/.test(page) || !/^[1-9]\d*$/.test(limit) ||
-        !Number.isSafeInteger(Number(page)) ||
-        !Number.isSafeInteger(Number(limit)) || Number(limit) > 100) {
-        throw error(400, 'Invalid pagination');
-    }
-
-    let plants = await repository.getAll();
-
-    if (location) {
-        plants = plants.filter(p =>
-            p.location.toLowerCase() === location.toLowerCase()
-        );
-    }
-
-    if (search) {
-        plants = plants.filter(p =>
-            [p.name, p.species, p.location].some(value =>
-                value.toLowerCase().includes(search.toLowerCase())
-            )
-        );
-    }
-
-    plants.sort((a, b) => {
-        const result = typeof a[sort] === 'number'
-            ? a[sort] - b[sort]
-            : a[sort].localeCompare(b[sort]);
-
-        return order === 'asc' ? result : -result;
-    });
-
-    const pageNumber = Number(page);
-    const limitNumber = Number(limit);
-    const totalItems = plants.length;
-
-    return {
-        data: plants.slice((pageNumber - 1) * limitNumber, pageNumber * limitNumber),
-        pagination: {
-            page: pageNumber,
-            limit: limitNumber,
-            totalItems,
-            totalPages: Math.ceil(totalItems / limitNumber)
-        }
-    };
+  return items.slice(start, start + limit);
 }
 
-export async function getStats() {
-    const plants = await repository.getAll();
-
-    return {
-        total: plants.length,
-        healthy: plants.filter(p => p.isHealthy).length,
-        needsCare: plants.filter(p => !p.isHealthy).length
-    };
+export async function getPlant(id) {
+  return plantsRepo.findPlantById(id);
 }
 
-export async function getById(id) {
-    const plant = await repository.getById(id);
-
-    if (!plant) throw error(404, `Plant with ID ${id} does not exist`);
-
-    return plant;
+export async function createPlant(payload) {
+  return plantsRepo.createPlant(payload);
 }
 
-export async function create(data) {
-    return repository.create({
-        id: randomUUID(),
-        ...data
-    });
+export async function replacePlant(id, payload) {
+  return plantsRepo.updatePlant(id, {
+    name: payload.name,
+    watering_days: payload.watering_days,
+    light_level: payload.light_level ?? 'medium',
+    category_id: payload.category_id,
+  });
 }
 
-export async function update(id, data, partial) {
-    const existing = await getById(id);
-
-    return repository.update(id, partial ? { ...existing, ...data } : data);
+export async function patchPlant(id, payload) {
+  return plantsRepo.updatePlant(id, payload);
 }
 
-export async function remove(id) {
-    await getById(id);
-    await repository.remove(id);
+export async function removePlant(id) {
+  return plantsRepo.deletePlant(id);
 }
