@@ -1,12 +1,17 @@
 import express from 'express';
 import plants from './routes/plants.routes.js';
 import categories from './routes/categories.routes.js';
-import {searchExternalPlants} from './services/external.service.js';
-export const app=express();
+import { external } from './controllers/plants.controller.js';
+import logger from './middleware/logger.js';
+import { errorHandler } from './middleware/errorHandler.js';
+import { notFound } from './middleware/notFound.js';
+
+export const app = express();
+app.use(logger);
 app.use(express.json());
 app.use(express.static('public'));
-app.use('/api/plants',plants);
-app.use('/api/categories',categories);
-app.get('/api/external',async(req,res,next)=>{try{res.json(await searchExternalPlants(req.query.query));}catch(e){next(e);}});
-app.use((req,res)=>res.status(404).json({error:'Not found'}));
-app.use((e,req,res,next)=>{console.error(e);const status=e.status||({23505:409,23503:400}[e.code])||500;res.status(status).json({error:status===500?'Internal server error':e.status?e.message:status===409?'Duplicate value':'Invalid category'});});
+app.use('/api/plants', plants);
+app.use('/api/categories', categories);
+app.get('/api/external', external);
+app.use(notFound);
+app.use(errorHandler);

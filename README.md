@@ -1,13 +1,44 @@
-# Plant Care Tracker
-## Setup
-1. Install PostgreSQL and create an empty database named `plantcaretracker`.
-2. Copy `.env.example` to `.env` and replace YOUR_PASSWORD with your PostgreSQL password.
-3. Run `npm install`.
-4. In pgAdmin Query Tool, execute `db/schema.sql`, then `db/seed.sql`.
-5. Run `npm start` and open http://localhost:3000.
+# Plant Care Tracker — Assignment 3
+
+## Run
+
+1. Create an empty `plantcaretracker` database in pgAdmin.
+2. For a new database, run `db/schema.sql`, then `db/seed.sql` in its Query Tool (once). For a database created with the previous schema, run `db/migrate-existing-schema.sql` instead to preserve its plants.
+3. Copy `.env.example` to `.env` and enter your PostgreSQL password (URL-encode special characters). Change port 5432 if needed.
+4. Run `npm ci`, then `npm start` (Node.js 22+ recommended).
+5. Open http://localhost:3000. Check the database time in the terminal.
+
 ## API
-GET/POST /api/plants; GET/PUT/PATCH/DELETE /api/plants/:id; GET /api/plants/stats; GET /api/categories; GET /api/external?query=plants.
-## ER diagram
-care_categories (id PK, name UNIQUE) 1 --- N plants (id PK, category_id FK, name, species, location, watering_days, is_healthy).
-ON DELETE RESTRICT prevents deleting a category while plants reference it.
-External API: Open Library, selected for plant care book search. AI: ChatGPT assisted debugging, SQL migration and report preparation. Live database and API testing must be performed locally.
+
+| Method | Path |
+| --- | --- |
+| GET, POST | `/api/plants` |
+| GET, PUT, PATCH, DELETE | `/api/plants/:id` |
+| GET | `/api/plants/stats` |
+| GET | `/api/categories` |
+| GET | `/api/external?query=plant%20care` |
+
+Filter example: `/api/plants?location=Kitchen&search=aloe&categoryId=2&sort=name&order=desc&page=1&limit=5`.
+
+POST/PUT example:
+
+```json
+{
+  "name": "Gardenia",
+  "species": "Gardenia Jasminoides",
+  "location": "Balcony",
+  "wateringInterval": 4,
+  "isHealthy": true,
+  "category_id": 1
+}
+```
+
+PATCH example: `{ "isHealthy": false }`.
+
+## Database
+
+One category has many plants. `ON DELETE RESTRICT` prevents deleting categories still used by plants, so plant records are not lost. Duplicate name and location return 409; an unknown category returns 400.
+
+External API: Open Library (plant care books).
+
+AI use: ChatGPT assisted with code review

@@ -6,27 +6,25 @@ export async function listCategories() {
 }
 
 export async function listPlants(query = {}) {
-  const search = query.search?.trim() || undefined;
-  const categoryId = query.categoryId
+  const search = typeof query.search === 'string' ? query.search.trim() : undefined;
+  const location = typeof query.location === 'string' ? query.location.trim() : undefined;
+  const categoryId = typeof query.categoryId === 'string' && query.categoryId
     ? Number(query.categoryId)
     : undefined;
+  const sort = typeof query.sort === 'string' ? query.sort : 'name';
+  const order = query.order === 'desc' ? 'desc' : 'asc';
+  const allPlants = await repo.findAllPlants({ search, location, categoryId, sort, order });
 
-  let plants = await repo.findAllPlants({ search, categoryId });
-
-  if (query.sort === 'name') {
-    plants.sort((a, b) => a.name.localeCompare(b.name));
-  }
-
-  if (query.sort === 'watering') {
-    plants.sort((a, b) => a.watering_days - b.watering_days);
-  }
-
-  const page = Math.max(1, Number(query.page) || 1);
-  const limit = Math.max(1, Number(query.limit) || plants.length || 10);
-  const total = plants.length;
+  const requestedPage = Number(query.page);
+  const requestedLimit = Number(query.limit);
+  const page = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const limit = Number.isInteger(requestedLimit) && requestedLimit > 0
+    ? Math.min(requestedLimit, 100)
+    : (allPlants.length || 10);
+  const total = allPlants.length;
 
   return {
-    data: plants.slice((page - 1) * limit, page * limit),
+    data: allPlants.slice((page - 1) * limit, page * limit),
     pagination: {
       page,
       limit,
@@ -50,6 +48,10 @@ export async function replacePlant(id, data) {
 
 export async function patchPlant(id, data) {
   return repo.updatePlant(id, data);
+}
+
+export async function getStats() {
+  return repo.getPlantStats();
 }
 
 export async function removePlant(id) {

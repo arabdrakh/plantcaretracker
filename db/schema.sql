@@ -1,16 +1,15 @@
-CREATE TABLE IF NOT EXISTS care_categories (
-  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  name VARCHAR(80) NOT NULL UNIQUE
+CREATE TABLE care_categories (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
 );
 
-CREATE TABLE IF NOT EXISTS plants (
-  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  name VARCHAR(150) NOT NULL,
-  watering_days INTEGER NOT NULL CHECK (watering_days > 0),
-  light_level VARCHAR(50) NOT NULL DEFAULT 'medium',
-  category_id INTEGER NOT NULL REFERENCES care_categories(id) ON DELETE RESTRICT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+CREATE TABLE plants (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name TEXT NOT NULL,
+    species TEXT NOT NULL,
+    location TEXT NOT NULL,
+    watering_days INTEGER NOT NULL CHECK (watering_days BETWEEN 1 AND 365),
+    is_healthy BOOLEAN NOT NULL,
+    category_id INTEGER NOT NULL REFERENCES care_categories(id) ON DELETE RESTRICT,
+    UNIQUE (name, location)
 );
-
-CREATE INDEX IF NOT EXISTS idx_plants_category_id ON plants(category_id);
-CREATE INDEX IF NOT EXISTS idx_plants_name ON plants(name);
