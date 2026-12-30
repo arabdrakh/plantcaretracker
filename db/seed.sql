@@ -26,3 +26,8 @@ FROM (VALUES
     ('Chinese Evergreen', 'Aglaonema', 'Living Room', 7, TRUE, 'Houseplants')
 ) AS v(name, species, location, watering_days, is_healthy, category_name)
 JOIN care_categories c ON c.name = v.category_name;
+
+COMMIT;
+
+SELECT (SELECT COUNT(*) FROM care_categories) AS categories,
+       (SELECT COUNT(*) FROM plants) AS plants;
