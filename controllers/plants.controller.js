@@ -1,94 +1,42 @@
-import * as plantsService from '../services/plants.service.js';
+import * as service from '../services/plants.service.js';
 import { searchExternalPlants } from '../services/external.service.js';
 
-function parsePositiveId(rawId) {
-  const id = Number(rawId);
-  if (!Number.isInteger(id) || id <= 0) return null;
-  return id;
+export async function list(req, res) {
+    res.json(await service.listPlants(req.query));
 }
 
-export async function list(req, res, next) {
-  try {
-    const plants = await plantsService.listPlants(req.query);
-    res.json(plants);
-  } catch (err) {
-    next(err);
-  }
-}
-
-export async function getById(req, res, next) {
-  try {
-    const id = parsePositiveId(req.params.id);
-    if (!id) return res.status(400).json({ error: 'Invalid ID' });
-
-    const plant = await plantsService.getPlant(id);
+export async function getById(req, res) {
+    const plant = await service.getPlant(Number(req.params.id));
     if (!plant) return res.status(404).json({ error: 'Plant not found' });
     res.json(plant);
-  } catch (err) {
-    next(err);
-  }
 }
 
-export async function create(req, res, next) {
-  try {
-    const created = await plantsService.createPlant(req.body);
-    res.status(201).json(created);
-  } catch (err) {
-    next(err);
-  }
+export async function create(req, res) {
+    res.status(201).json(await service.createPlant(req.body));
 }
 
-export async function replace(req, res, next) {
-  try {
-    const id = parsePositiveId(req.params.id);
-    if (!id) return res.status(400).json({ error: 'Invalid ID' });
-
-    const updated = await plantsService.replacePlant(id, req.body);
-    if (!updated) return res.status(404).json({ error: 'Plant not found' });
-    res.json(updated);
-  } catch (err) {
-    next(err);
-  }
+export async function update(req, res) {
+    const plant = await service.updatePlant(Number(req.params.id), req.body);
+    if (!plant) return res.status(404).json({ error: 'Plant not found' });
+    res.json(plant);
 }
 
-export async function patch(req, res, next) {
-  try {
-    const id = parsePositiveId(req.params.id);
-    if (!id) return res.status(400).json({ error: 'Invalid ID' });
+export const replace = update;
+export const patch = update;
 
-    const updated = await plantsService.patchPlant(id, req.body);
-    if (!updated) return res.status(404).json({ error: 'Plant not found' });
-    res.json(updated);
-  } catch (err) {
-    next(err);
-  }
+export async function remove(req, res) {
+    if (!await service.removePlant(Number(req.params.id))) return res.status(404).json({ error: 'Plant not found' });
+    res.sendStatus(204);
 }
 
-export async function remove(req, res, next) {
-  try {
-    const id = parsePositiveId(req.params.id);
-    if (!id) return res.status(400).json({ error: 'Invalid ID' });
-
-    const deleted = await plantsService.removePlant(id);
-    if (!deleted) return res.status(404).json({ error: 'Plant not found' });
-    res.status(204).send();
-  } catch (err) {
-    next(err);
-  }
-}
-export async function stats(req, res, next) {
-  try {
-    res.json(await plantsService.getStats());
-  } catch (err) {
-    next(err);
-  }
+export async function stats(req, res) {
+    res.json(await service.getStats());
 }
 
-export async function external(req, res, next) {
-  try {
-    const results = await searchExternalPlants(req.query.query);
-    res.json(results);
-  } catch (err) {
-    next(err);
-  }
+export async function categories(req, res) {
+    res.json(await service.listCategories());
+}
+
+export async function external(req, res) {
+    res.json(await searchExternalPlants(req.query.query));
 }

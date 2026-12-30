@@ -46,6 +46,10 @@ export async function replacePlant(id, data) {
   return repo.updatePlant(id, data);
 }
 
+export async function updatePlant(id, data) {
+  return repo.updatePlant(id, data);
+}
+
 export async function patchPlant(id, data) {
   return repo.updatePlant(id, data);
 }

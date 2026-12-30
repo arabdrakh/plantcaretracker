@@ -1,34 +1,28 @@
 INSERT INTO care_categories (name) VALUES
-  ('Succulents'),
-  ('Tropical'),
-  ('Herbs')
-ON CONFLICT (name) DO NOTHING;
+    ('Houseplants'), ('Succulents'), ('Herbs');
 
-INSERT INTO plants (name, watering_days, light_level, category_id)
-SELECT v.name, v.watering_days, v.light_level, c.id
+INSERT INTO plants (name, species, location, watering_days, is_healthy, category_id)
+SELECT v.name, v.species, v.location, v.watering_days, v.is_healthy, c.id
 FROM (VALUES
-  ('Aloe Vera', 14, 'high', 'Succulents'),
-  ('Echeveria Elegans', 12, 'high', 'Succulents'),
-  ('Snake Plant', 18, 'low', 'Succulents'),
-  ('Jade Plant', 14, 'high', 'Succulents'),
-  ('Haworthia Zebra', 16, 'medium', 'Succulents'),
-  ('Christmas Cactus', 10, 'medium', 'Succulents'),
-  ('Burro Tail', 15, 'high', 'Succulents'),
-  ('Monstera Deliciosa', 7, 'medium', 'Tropical'),
-  ('Peace Lily', 5, 'low', 'Tropical'),
-  ('Fiddle Leaf Fig', 7, 'high', 'Tropical'),
-  ('Pothos Golden', 8, 'low', 'Tropical'),
-  ('Calathea Orbifolia', 5, 'medium', 'Tropical'),
-  ('ZZ Plant', 21, 'low', 'Tropical'),
-  ('Rubber Plant', 7, 'medium', 'Tropical'),
-  ('Sweet Basil', 3, 'high', 'Herbs'),
-  ('Mint', 3, 'medium', 'Herbs'),
-  ('Rosemary', 6, 'high', 'Herbs'),
-  ('Thyme', 5, 'high', 'Herbs'),
-  ('Cilantro', 4, 'medium', 'Herbs'),
-  ('Parsley', 4, 'medium', 'Herbs')
-) AS v(name, watering_days, light_level, category_name)
-JOIN care_categories c ON c.name = v.category_name
-WHERE NOT EXISTS (
-  SELECT 1 FROM plants p WHERE p.name = v.name
-);
+    ('Monstera', 'Monstera Deliciosa', 'Living Room', 7, TRUE, 'Houseplants'),
+    ('Aloe Vera', 'Aloe Barbadensis', 'Kitchen', 14, TRUE, 'Succulents'),
+    ('Snake Plant', 'Dracaena Trifasciata', 'Bedroom', 10, TRUE, 'Succulents'),
+    ('Peace Lily', 'Spathiphyllum', 'Living Room', 5, TRUE, 'Houseplants'),
+    ('Spider Plant', 'Chlorophytum', 'Kitchen', 7, FALSE, 'Houseplants'),
+    ('Cactus', 'Cactaceae', 'Bedroom', 21, TRUE, 'Succulents'),
+    ('Pothos', 'Epipremnum Aureum', 'Office', 7, TRUE, 'Houseplants'),
+    ('Rubber Plant', 'Ficus Elastica', 'Living Room', 8, TRUE, 'Houseplants'),
+    ('Jade Plant', 'Crassula Ovata', 'Kitchen', 14, FALSE, 'Succulents'),
+    ('Orchid', 'Phalaenopsis', 'Bedroom', 7, TRUE, 'Houseplants'),
+    ('Boston Fern', 'Nephrolepis Exaltata', 'Bathroom', 3, TRUE, 'Houseplants'),
+    ('ZZ Plant', 'Zamioculcas Zamiifolia', 'Office', 14, TRUE, 'Houseplants'),
+    ('Basil', 'Ocimum Basilicum', 'Kitchen', 2, TRUE, 'Herbs'),
+    ('Lavender', 'Lavandula', 'Balcony', 5, FALSE, 'Herbs'),
+    ('Rosemary', 'Salvia Rosmarinus', 'Balcony', 4, TRUE, 'Herbs'),
+    ('Fiddle Leaf Fig', 'Ficus Lyrata', 'Living Room', 7, TRUE, 'Houseplants'),
+    ('Calathea', 'Calathea Orbifolia', 'Bedroom', 5, FALSE, 'Houseplants'),
+    ('Mint', 'Mentha', 'Kitchen', 3, TRUE, 'Herbs'),
+    ('Succulent', 'Echeveria', 'Office', 14, TRUE, 'Succulents'),
+    ('Chinese Evergreen', 'Aglaonema', 'Living Room', 7, TRUE, 'Houseplants')
+) AS v(name, species, location, watering_days, is_healthy, category_name)
+JOIN care_categories c ON c.name = v.category_name;

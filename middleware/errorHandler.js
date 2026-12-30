@@ -8,3 +8,12 @@ export function errorHandler(err, req, res, next) {
     }
     res.status(500).json({ error: 'Internal Server Error' });
 }
+
+export function methodNotAllowed(allow) {
+    return (req, res) => res.set('Allow', allow).status(405).json({ error: 'Method Not Allowed' });
+}
+
+export function notFound(req, res) {
+    if (req.path.startsWith('/api')) return res.status(404).json({ error: 'Not Found' });
+    res.status(404).send('<h1>Not Found</h1>');
+}

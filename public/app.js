@@ -3,17 +3,17 @@ const form = $('plantForm');
 const filters = $('filters');
 const list = $('plantsList');
 const message = $('message');
-let page = 1, totalPages = 1, editingId = null;
+let page = 1, editingId = null;
 
 async function run(action, output = message) {
     try {
-        return await action();
+        await action();
     } catch (err) {
         output.textContent = err.message;
     }
 }
 
-async function api(url, options = {}) {
+async function api(url, options) {
     const response = await fetch(url, options);
     if (response.status === 204) return;
     const data = await response.json();
@@ -35,7 +35,7 @@ async function loadPlants() {
     query.set('page', page);
     try {
         const { data, pagination } = await api('/api/plants?' + query);
-        totalPages = pagination.totalPages;
+        const totalPages = pagination.totalPages;
         if (page > totalPages) {
             page = totalPages;
             return loadPlants();
@@ -60,18 +60,18 @@ function element(tag, text = '') {
     return el;
 }
 
-function renderPlant(plant) {
+function renderPlant(p) {
     const card = element('div');
     card.className = 'plant';
     const edit = element('button', 'Edit');
     const remove = element('button', 'Delete');
-    edit.onclick = () => editPlant(plant.id);
-    remove.onclick = () => deletePlant(plant.id);
+    edit.onclick = () => editPlant(p.id);
+    remove.onclick = () => deletePlant(p.id);
     remove.className = 'delete';
-    card.append(element('h3', plant.name),
-        element('p', `Species: ${plant.species} | Location: ${plant.location} | Category: ${plant.categoryName}`),
-        element('p', `Water every ${plant.wateringInterval} days`),
-        element('p', plant.isHealthy ? 'Healthy' : 'Needs care'), edit, remove);
+    card.append(element('h3', p.name),
+        element('p', `Species: ${p.species} | Location: ${p.location} | Category: ${p.categoryName}`),
+        element('p', `Water every ${p.wateringInterval} days`),
+        element('p', p.isHealthy ? 'Healthy' : 'Needs care'), edit, remove);
     return card;
 }
 
@@ -128,24 +128,18 @@ form.onsubmit = async event => {
 $('cancelButton').onclick = resetForm;
 filters.onsubmit = event => { event.preventDefault(); page = 1; loadPlants(); };
 $('showAllButton').onclick = () => { filters.reset(); page = 1; loadPlants(); };
-$('prevButton').onclick = () => { if (page > 1) { page--; loadPlants(); } };
-$('nextButton').onclick = () => { if (page < totalPages) { page++; loadPlants(); } };
+$('prevButton').onclick = () => { page--; loadPlants(); };
+$('nextButton').onclick = () => { page++; loadPlants(); };
 
 async function searchExternal() {
     const box = $('external-result');
     box.textContent = 'Searching books...';
     await run(async () => {
         const books = await api('/api/external?query=' + encodeURIComponent($('externalQuery').value));
-        box.replaceChildren(...books.map(book => element('p', `${book.title} | ${book.author} | ${book.first_publish_year ?? 'Unknown'}`)));
+        box.replaceChildren(...books.map(b => element('p', `${b.title} | ${b.author} | ${b.first_publish_year ?? 'Unknown'}`)));
     }, box);
 }
 $('externalButton').onclick = searchExternal;
-$('externalQuery').onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); searchExternal(); } };
+$('externalQuery').onkeydown = event => { if (event.key === 'Enter') searchExternal(); };
 
-$('externalQuery').value = 'plants';
-searchExternal();
-
-loadCategories().then(loadPlants).catch(err => {
-    message.textContent = err.message;
-    list.textContent = err.message;
-});
+run(loadCategories).then(loadPlants);
