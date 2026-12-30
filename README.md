@@ -41,4 +41,3 @@ One category has many plants. `ON DELETE RESTRICT` prevents deleting categories 
 
 External API: Open Library (plant care books).
 
-AI use: ChatGPT assisted with code review, simplification, fixes and testing.
